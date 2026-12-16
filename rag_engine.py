@@ -1,4 +1,5 @@
 import os
+import logging
 
 from dotenv import load_dotenv
 from groq import Groq
@@ -17,7 +18,7 @@ ATLAS_VECTOR_SEARCH_INDEX_NAME = os.getenv(
     "ATLAS_VECTOR_SEARCH_INDEX_NAME", "vector_index"
 )
 MONGODB_URI = os.getenv("MONGODB_ATLAS_CLUSTER_URI")
-GROQ_GENERATION_MODEL = os.getenv("GROQ_GENERATION_MODEL", "qwen/qwen3.6-27b")
+GROQ_GENERATION_MODEL = os.getenv("GROQ_GENERATION_MODEL", "qwen/qwen3.8-27b")
 MAX_COMPLETION_TOKENS = 600
 
 
@@ -165,13 +166,14 @@ class RAGEngine:
             "temperature": 0.1,
             "max_completion_tokens": MAX_COMPLETION_TOKENS,
         }
-        if GROQ_GENERATION_MODEL == "qwen/qwen3.6-27b":
+        if GROQ_GENERATION_MODEL == "qwen/qwen3.8-27b":
             request["reasoning_effort"] = "none"
 
         try:
             completion = self.groq_client.chat.completions.create(**request)
             content = completion.choices[0].message.content
         except Exception as error:
+            logging.exception("Groq answer request failed")
             raise GenerationError(
                 "The answer provider returned an invalid response."
             ) from error
