@@ -11,7 +11,7 @@ A Retrieval-Augmented Generation (RAG) application for asking questions about PD
 - **Streamlit UI**: A clean, modern chat interface for easy document management and interaction.
 
 ## 🛠️ Tech Stack
-- **AI Models**: Groq (`qwen/qwen3.6-27b` by default), Hugging Face (`all-MiniLM-L6-v2` local embeddings).
+- **AI Models**: Groq (`qwen/qwen3.8-27b` by default), Hugging Face (`all-MiniLM-L6-v2` local embeddings).
 - **Database**: MongoDB Atlas (Vector Search).
 - **Orchestration**: LangChain.
 - **Interface**: Streamlit.
@@ -41,8 +41,8 @@ A Retrieval-Augmented Generation (RAG) application for asking questions about PD
 4. **Configure Environment Variables**:
    Create a `.env` file based on `.env.example` and add your:
    - `GROQ_API_KEY`
-   - `GROQ_VISION_MODEL` (defaults to `qwen/qwen3.6-27b`)
-   - `GROQ_GENERATION_MODEL` (defaults to `qwen/qwen3.6-27b`)
+   - `GROQ_VISION_MODEL` (defaults to `qwen/qwen3.8-27b`)
+   - `GROQ_GENERATION_MODEL` (defaults to `qwen/qwen3.8-27b`)
    - `MONGODB_ATLAS_CLUSTER_URI`
 5. **Run the App**:
    ```bash

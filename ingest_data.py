@@ -26,7 +26,7 @@ ATLAS_VECTOR_SEARCH_INDEX_NAME = os.getenv(
 )
 MONGODB_URI = os.getenv("MONGODB_ATLAS_CLUSTER_URI")
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
-GROQ_VISION_MODEL = os.getenv("GROQ_VISION_MODEL", "qwen/qwen3.6-27b")
+GROQ_VISION_MODEL = os.getenv("GROQ_VISION_MODEL", "qwen/qwen3.8-27b")
 
 
 class VisionCaptionError(RuntimeError):
