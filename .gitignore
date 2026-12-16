@@ -45,7 +45,11 @@ hello-env/
 
 # Documents
 *.pdf
-docs/
+/docs/*
+!/docs/zarf-demo.md
+
+# Generated Zarf package archives
+zarf-package-*.tar.zst
 
 
 # OS
