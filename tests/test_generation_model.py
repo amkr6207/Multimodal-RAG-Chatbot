@@ -41,7 +41,7 @@ def test_build_prompt_requests_only_a_concise_final_answer():
 
 
 def test_generate_answer_uses_configured_generation_model(monkeypatch):
-    monkeypatch.setattr(rag_engine, "GROQ_GENERATION_MODEL", "qwen/qwen3.6-27b")
+    monkeypatch.setattr(rag_engine, "GROQ_GENERATION_MODEL", "qwen/qwen3.8-27b")
     engine, create = make_engine()
 
     answer = engine.generate_answer("What does the chart show?", doc_ids=["doc-1"])
@@ -51,7 +51,7 @@ def test_generate_answer_uses_configured_generation_model(monkeypatch):
         "[Retrieved source 1: report.pdf, page 2]"
         in (create.call_args.kwargs["messages"][0]["content"])
     )
-    assert create.call_args.kwargs["model"] == "qwen/qwen3.6-27b"
+    assert create.call_args.kwargs["model"] == "qwen/qwen3.8-27b"
     assert create.call_args.kwargs["reasoning_effort"] == "none"
     assert (
         create.call_args.kwargs["max_completion_tokens"]
