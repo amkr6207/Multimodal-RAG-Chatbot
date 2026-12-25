@@ -1,0 +1,17 @@
+apiVersion: zarf.dev/v1beta1
+kind: ZarfPackageConfig
+metadata:
+  name: multimodal-rag-chatbot
+  version: 0.1.0-demo.1
+  description: Deploy the Multimodal RAG Chatbot with Zarf
+
+components:
+  - name: chatbot
+    images:
+      - name: ghcr.io/amkr6207/multimodal-rag-chatbot:demo
+    manifests:
+      - name: chatbot
+        namespace: multimodal-rag-chatbot
+        files:
+          - k8s/deployment.yaml
+          - k8s/service.yaml
