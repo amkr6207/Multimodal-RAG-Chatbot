@@ -3,7 +3,7 @@ langchain
 langchain-community
 langchain-huggingface
 langchain-mongodb
-sentence-transformers>=2.3.0
+sentence-transformers>=6.3.0
 torch
 torchvision
 groq
